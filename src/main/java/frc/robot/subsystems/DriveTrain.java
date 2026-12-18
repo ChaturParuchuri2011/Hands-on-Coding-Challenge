@@ -38,6 +38,7 @@ public class DriveTrain extends SubsystemBase {
     SmartDashboard.putNumber("Telemetry/BLVoltage", BLMotor.getVoltage());
     SmartDashboard.putNumber("Telemetry/Robot Drive Speed", RobotContainer.speedY);
     SmartDashboard.putNumber("Telemetry/Robot Rotation Speed", RobotContainer.speedX);
+    SmartDashboard.putBoolean("Task 2", true);
   }
 
 
