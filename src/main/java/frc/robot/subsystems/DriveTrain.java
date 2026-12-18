@@ -31,6 +31,11 @@ public class DriveTrain extends SubsystemBase {
     FRMotor.set(driveSpeed - rotationSpeed);
   }
 
+  public void stop(){
+    FLMotor.stopMotor();
+    FRMotor.stopMotor();
+  }
+
   public void telemetry(){
     SmartDashboard.putNumber("Telemetry/FRVoltage", FRMotor.getVoltage());
     SmartDashboard.putNumber("Telemetry/FLVoltage", FLMotor.getVoltage());

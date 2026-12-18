@@ -52,6 +52,10 @@ public class RobotContainer {
         }
 
         driveTrain.drive(-speedY, speedX);
+        if(m_driverController.b().getAsBoolean() == true){
+            driveTrain.stop();
+        }
+
         driveTrain.telemetry();
 
       },driveTrain));
