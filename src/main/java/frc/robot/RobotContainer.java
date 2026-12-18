@@ -23,6 +23,8 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   public static double speedY = 0.0;
   public static double speedX = 0.0;
+  public static boolean emergencyStop = false;
+
   private final DriveTrain driveTrain = new DriveTrain();
   
 
@@ -50,14 +52,14 @@ public class RobotContainer {
         || (speedY > -OperatorConstants.DEADBAND && speedY < 0.0)){
           speedY = 0.0;
         }
-
         driveTrain.drive(-speedY, speedX);
-        if(m_driverController.b().getAsBoolean() == true){
+
+        emergencyStop = m_driverController.b().getAsBoolean();
+
+        if(emergencyStop == true){
             driveTrain.stop();
         }
-
         driveTrain.telemetry();
-
       },driveTrain));
   }
 
