@@ -4,7 +4,10 @@
 
 package frc.robot.subsystems;
 
+import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.ADXRS450_Gyro;
 import edu.wpi.first.wpilibj.motorcontrol.Talon;
+import edu.wpi.first.wpilibj.simulation.ADXRS450_GyroSim;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -19,6 +22,12 @@ public class DriveTrain extends SubsystemBase {
   public Talon FRMotor = new Talon(OperatorConstants.FR_PWM);
   public Talon BLMotor = new Talon(OperatorConstants.BL_PWM);
   public Talon BRMotor = new Talon(OperatorConstants.BR_PWM);
+
+  public PIDController PID = new PIDController(0, 0, 0);
+  public ADXRS450_Gyro gyro = new ADXRS450_Gyro(); 
+  //is actual gyroscope but for sim
+  //you need to use a different class
+  public ADXRS450_GyroSim Gryo = new ADXRS450_GyroSim(gyro);
 
   
   public void leader(){

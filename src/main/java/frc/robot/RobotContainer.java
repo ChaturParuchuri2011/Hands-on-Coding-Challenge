@@ -54,7 +54,7 @@ public class RobotContainer {
         }
         driveTrain.drive(-speedY, speedX);
 
-        emergencyStop = m_driverController.b().getAsBoolean();
+        emergencyStop = m_driverController.a().getAsBoolean();
 
         if(emergencyStop == true){
             driveTrain.stop();
