@@ -7,8 +7,10 @@ package frc.robot;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
-import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.*;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -32,16 +34,23 @@ public class RobotContainer {
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
+  private final Command encoderCommand = new RunCommand(() -> {
+  }, driveTrain);
+
+
+
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
     driveTrain.leader();
+    //driveTrain.encoder();
+
 
     driveTrain.setDefaultCommand(new RunCommand(
       () -> {
         speedY = m_driverController.getLeftY();
-        speedX = m_driverController.getRightX(); 
+        speedX = m_driverController.getRightX();
 
         if((speedX < OperatorConstants.DEADBAND && speedX > 0.0) 
         || (speedX > -OperatorConstants.DEADBAND && speedX < 0.0)){
@@ -52,8 +61,9 @@ public class RobotContainer {
         || (speedY > -OperatorConstants.DEADBAND && speedY < 0.0)){
           speedY = 0.0;
         }
-        driveTrain.drive(-speedY, speedX);
 
+        driveTrain.drive(-speedY, speedX);
+        driveTrain.updateEncoderSim();
         emergencyStop = m_driverController.a().getAsBoolean();
 
         if(emergencyStop == true){
@@ -61,7 +71,10 @@ public class RobotContainer {
         }
         driveTrain.telemetry();
       },driveTrain));
+
   }
+
+
 
   
 
@@ -79,10 +92,13 @@ public class RobotContainer {
     new Trigger(driveTrain::exampleCondition)
         .onTrue(new ExampleCommand(driveTrain));
 
+      
+
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     m_driverController.b().whileTrue(driveTrain.exampleMethodCommand());
 
+    
   }
 
   

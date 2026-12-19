@@ -6,8 +6,10 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.ADXRS450_Gyro;
+import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.motorcontrol.Talon;
 import edu.wpi.first.wpilibj.simulation.ADXRS450_GyroSim;
+import edu.wpi.first.wpilibj.simulation.EncoderSim;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -23,13 +25,34 @@ public class DriveTrain extends SubsystemBase {
   public Talon BLMotor = new Talon(OperatorConstants.BL_PWM);
   public Talon BRMotor = new Talon(OperatorConstants.BR_PWM);
 
+
   public PIDController PID = new PIDController(0, 0, 0);
   public ADXRS450_Gyro gyro = new ADXRS450_Gyro(); 
   //is actual gyroscope but for sim
   //you need to use a different class
   public ADXRS450_GyroSim Gryo = new ADXRS450_GyroSim(gyro);
 
-  
+  public Encoder encoder = new Encoder(0, 1);
+  public EncoderSim encoderSim = new EncoderSim(encoder);
+
+  public double simulatedRotations = 0.0;
+
+  // public void encoder(){
+  //   rotations += Math.abs(FLMotor.get())*0.1;
+  //   encoderSim.setCount((int) rotations);
+
+    // rotations += Math.abs(FLMotor.get()) * 0.1;
+    // encoderSim.setCount((int) (rotations * 360));
+
+//  }
+
+public double getSimulatedRotations() {
+    return simulatedRotations;
+}
+
+public void updateEncoderSim() {
+    simulatedRotations += Math.abs(FLMotor.get()) * 0.03;
+}
   public void leader(){
     FLMotor.addFollower(BLMotor);
     FRMotor.addFollower(BRMotor);
@@ -54,6 +77,9 @@ public class DriveTrain extends SubsystemBase {
     SmartDashboard.putNumber("Telemetry/Robot Rotation Speed", RobotContainer.speedX);
     SmartDashboard.putBoolean("Telemetry/Task 2", true);
     SmartDashboard.putBoolean("Telemetry/E-Stop", RobotContainer.emergencyStop);
+    SmartDashboard.putNumber("Telemetry/Encoder Rotations", encoderSim.getCount());
+    SmartDashboard.putNumber("Telemetry/Simulated Rotations", getSimulatedRotations());
+
   }
 
 

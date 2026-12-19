@@ -19,6 +19,7 @@ public final class Constants {
     public static final int FR_PWM = 2;
     public static final int BL_PWM = 3;
     public static final int BR_PWM = 4;
+    public static final int INTAKE_PWM = 5;
     public static final int FRONT_LEFT_MOTOR_CANID  = 2;
     public static final int FRONT_RIGHT_MOTOR_CANID = 3;
     public static final int BACK_LEFT_MOTOR_CANID = 4;
