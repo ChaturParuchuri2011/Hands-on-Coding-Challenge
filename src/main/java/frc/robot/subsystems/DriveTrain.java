@@ -15,10 +15,10 @@ public class DriveTrain extends SubsystemBase {
   /** Creates a new ExampleSubsystem. */
   public DriveTrain() {}
 
-  public Talon FLMotor = new Talon(OperatorConstants.FRONT_LEFT_MOTOR_CANID);
-  public Talon FRMotor = new Talon(OperatorConstants.FRONT_RIGHT_MOTOR_CANID);
-  public Talon BLMotor = new Talon(OperatorConstants.BACK_LEFT_MOTOR_CANID);
-  public Talon BRMotor = new Talon(OperatorConstants.BACK_RIGHT_MOTOR_CANID);
+  public Talon FLMotor = new Talon(OperatorConstants.FL_PWM);
+  public Talon FRMotor = new Talon(OperatorConstants.FR_PWM);
+  public Talon BLMotor = new Talon(OperatorConstants.BL_PWM);
+  public Talon BRMotor = new Talon(OperatorConstants.BR_PWM);
 
   
   public void leader(){

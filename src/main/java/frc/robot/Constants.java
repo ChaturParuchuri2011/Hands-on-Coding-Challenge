@@ -15,11 +15,15 @@ package frc.robot;
 public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
+    public static final int FL_PWM = 1;
+    public static final int FR_PWM = 2;
+    public static final int BL_PWM = 3;
+    public static final int BR_PWM = 4;
     public static final int FRONT_LEFT_MOTOR_CANID  = 2;
     public static final int FRONT_RIGHT_MOTOR_CANID = 3;
     public static final int BACK_LEFT_MOTOR_CANID = 4;
     public static final int BACK_RIGHT_MOTOR_CANID = 5;
     
-    public static final double DEADBAND = 0.05;
+    public static final double DEADBAND = 0.06;
   }
 }
