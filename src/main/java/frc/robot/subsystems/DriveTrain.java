@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.simulation.ADXRS450_GyroSim;
 import edu.wpi.first.wpilibj.simulation.EncoderSim;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.StartEndCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.RobotContainer;
 import frc.robot.Constants.OperatorConstants;
@@ -68,6 +69,8 @@ public void updateEncoderSim() {
     FRMotor.stopMotor();
   }
 
+
+
   public void telemetry(){
     SmartDashboard.putNumber("Telemetry/FRVoltage", FRMotor.getVoltage());
     SmartDashboard.putNumber("Telemetry/FLVoltage", FLMotor.getVoltage());
@@ -94,6 +97,7 @@ public void updateEncoderSim() {
     return runOnce(
         () -> {
           /* one-time action goes here */
+          new StartEndCommand(() -> {FLMotor.set(-12); FRMotor.set(-12);}, () -> {FLMotor.set(0); FRMotor.set(0);}, this).withTimeout(5);
         });
   }
 
